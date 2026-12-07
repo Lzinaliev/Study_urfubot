@@ -8,7 +8,7 @@ public class Main {
         ExamDialog examDialog = new ExamDialog(questionRepository);
 
         try (Scanner scanner = new Scanner(System.in)) {
-            ConsoleDialog consoleDialog = new ConsoleDialog(examDialog, scanner);
+            ConsoleDialog consoleDialog = new ConsoleDialog(examDialog, scanner, System.out);
             consoleDialog.start();
         }
     }

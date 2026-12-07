@@ -2,11 +2,17 @@ package exam;
 
 public final class DialogResponse {
     private final String message;
-    private final boolean isCorrect;
+    private final boolean correct;
+    private final boolean finished;
 
-    public DialogResponse(String message, boolean isCorrect) {
+    public DialogResponse(String message, boolean correct) {
+        this(message, correct, false);
+    }
+
+    public DialogResponse(String message, boolean correct, boolean finished) {
         this.message = message;
-        this.isCorrect = isCorrect;
+        this.correct = correct;
+        this.finished = finished;
     }
 
     public String getMessage() {
@@ -14,6 +20,10 @@ public final class DialogResponse {
     }
 
     public boolean isCorrect() {
-        return isCorrect;
+        return correct;
+    }
+
+    public boolean isFinished() {
+        return finished;
     }
 }
