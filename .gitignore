@@ -1,2 +1,13 @@
 # Project exclude paths
 /out/
+/out-test/
+
+# IDE
+.idea/
+
+# Build artifacts
+*.class
+*.jar
+
+# Local settings and secrets
+.env
