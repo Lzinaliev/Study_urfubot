@@ -12,8 +12,8 @@ public final class Question {
             throw new IllegalArgumentException("Правильный ответ не может быть пустым");
         }
 
-        this.text = text;
-        this.correctAnswer = correctAnswer;
+        this.text = text.trim();
+        this.correctAnswer = normalize(correctAnswer);
     }
 
     public String getText() {
@@ -21,10 +21,17 @@ public final class Question {
     }
 
     public boolean isCorrect(String answer) {
-        return correctAnswer.equalsIgnoreCase(answer.trim());
+        if (answer == null) {
+            return false;
+        }
+        return correctAnswer.equalsIgnoreCase(normalize(answer));
     }
 
     public String getCorrectAnswer() {
         return correctAnswer;
+    }
+
+    private static String normalize(String text) {
+        return text.trim().replaceAll("\\s+", " ");
     }
 }
