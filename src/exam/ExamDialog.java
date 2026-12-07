@@ -5,6 +5,7 @@ public class ExamDialog {
 
     private final QuestionRepository questionRepository;
     private Question currentQuestion;
+    private int nextQuestionIndex;
     private int correctAnswers;
     private int totalAnswers;
 
@@ -43,7 +44,8 @@ public class ExamDialog {
     }
 
     public String getNextQuestion() {
-        currentQuestion = questionRepository.getNextQuestion();
+        currentQuestion = questionRepository.getQuestion(nextQuestionIndex);
+        nextQuestionIndex = (nextQuestionIndex + 1) % questionRepository.getQuestionCount();
         return currentQuestion.getText();
     }
 

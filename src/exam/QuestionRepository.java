@@ -1,24 +1,37 @@
 package exam;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class QuestionRepository {
     private final List<Question> questions;
-    private int currentIndex;
 
     public QuestionRepository() {
-        this.questions = createExamQuestions();
-        this.currentIndex = 0;
+        this(createExamQuestions());
     }
 
-    private List<Question> createExamQuestions() {
+    public QuestionRepository(List<Question> questions) {
+        if (questions == null) {
+            throw new IllegalArgumentException("Список вопросов не может быть null");
+        }
+        if (questions.isEmpty()) {
+            throw new IllegalArgumentException("Список вопросов не может быть пустым");
+        }
+        for (Question question : questions) {
+            if (question == null) {
+                throw new IllegalArgumentException("Список вопросов не может содержать null");
+            }
+        }
+
+        this.questions = List.copyOf(questions);
+    }
+
+    private static List<Question> createExamQuestions() {
         List<Question> result = new ArrayList<>();
 
         result.add(new Question(
-                "Что такое компилятор в Java?",
-                "программа, переводящая исходный код в байт-код"
+                "Что делает компилятор Java?",
+                "переводит исходный код в байт-код"
         ));
 
         result.add(new Question(
@@ -27,7 +40,7 @@ public class QuestionRepository {
         ));
 
         result.add(new Question(
-                "Какой тип данных в Java хранит целые числа?",
+                "Какой примитивный тип Java используется для 32-битных целых чисел?",
                 "int"
         ));
 
@@ -47,26 +60,26 @@ public class QuestionRepository {
         ));
 
         result.add(new Question(
-                "Какая коллекция Java хранит уникальные элементы?",
+                "Как называется интерфейс коллекции, хранящей уникальные элементы?",
                 "set"
         ));
 
         result.add(new Question(
                 "Какое исключение возникает при обращении к несуществующему индексу массива?",
-                "arrayindexoutofboundsexception"
+                "ArrayIndexOutOfBoundsException"
         ));
 
-        return Collections.unmodifiableList(result);
+        return result;
     }
 
-    public Question getNextQuestion() {
-        if (questions.isEmpty()) {
-            throw new IllegalStateException("Список вопросов пуст");
+    public Question getQuestion(int index) {
+        if (index < 0 || index >= questions.size()) {
+            throw new IndexOutOfBoundsException(
+                    "Номер вопроса вне диапазона: " + index + ", всего вопросов: " + questions.size()
+            );
         }
 
-        Question question = questions.get(currentIndex);
-        currentIndex = (currentIndex + 1) % questions.size();
-        return question;
+        return questions.get(index);
     }
 
     public int getQuestionCount() {
